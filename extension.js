@@ -53,7 +53,7 @@ class NamazVaktiIndicator extends PanelMenu.Button {
         this._settings = extension._settings;
         this._provider = new PrayerTimesProvider();
         this._cancellable = new Gio.Cancellable();
-        this._cities = loadFavorites(this._settings, extension.path);
+        this._cities = loadFavorites(this._settings);
         this._icons = {};
         for (const p of PRAYERS)
             this._icons[p.key] = this._iconFile(`${p.key}-symbolic.svg`);
@@ -73,7 +73,7 @@ class NamazVaktiIndicator extends PanelMenu.Button {
         this._buildMenu();
 
         this._settingsId = this._settings.connect('changed', (_s, key) => this._onSettingChanged(key));
-        this.menu.connect('open-state-changed', (_m, open) => {
+        this._menuOpenId = this.menu.connect('open-state-changed', (_m, open) => {
             if (open)
                 this._update();
         });
@@ -283,16 +283,7 @@ class NamazVaktiIndicator extends PanelMenu.Button {
         if (sent.size > 50)
             sent.delete(sent.values().next().value);
 
-        if (!this._ext._source) {
-            const source = new MessageTray.Source({title: _('Namaz Vakti'), icon: this._appIcon});
-            source.connect('destroy', () => {
-                if (this._ext._source === source)
-                    this._ext._source = null;
-            });
-            Main.messageTray.add(source);
-            this._ext._source = source;
-        }
-        const source = this._ext._source;
+        const source = this._ext.getSource(this._appIcon);
         source.addNotification(new MessageTray.Notification({source, title, body, gicon: this._appIcon}));
     }
 
@@ -458,7 +449,7 @@ class NamazVaktiIndicator extends PanelMenu.Button {
     }
 
     _onFavoritesChanged() {
-        this._cities = loadFavorites(this._settings, this._ext.path);
+        this._cities = loadFavorites(this._settings);
         this._buildCityItems();
         const id = this._settings.get_string('city-id');
         const city = this._cities.find(c => c.id === id);
@@ -553,6 +544,7 @@ class NamazVaktiIndicator extends PanelMenu.Button {
         this._destroyed = true;
         this._cancellable.cancel();
         this._settings.disconnect(this._settingsId);
+        this.menu.disconnect(this._menuOpenId);
         if (this._tickId)
             GLib.source_remove(this._tickId);
         this._clearRetry();
@@ -572,10 +564,30 @@ export default class NamazVaktiExtension extends Extension {
         this._languageId = this._settings.connect('changed::language', () => {
             setLanguage(this._settings.get_string('language'));
             // Bildirim kaynağının başlığı da yeni dilde olsun
-            this._source?.destroy();
-            this._source = null;
+            this._destroySource();
             this._recreate();
         });
+    }
+
+    getSource(icon) {
+        if (!this._source) {
+            this._source = new MessageTray.Source({title: _('Namaz Vakti'), icon});
+            this._sourceDestroyId = this._source.connect('destroy', () => {
+                this._source = null;
+                this._sourceDestroyId = 0;
+            });
+            Main.messageTray.add(this._source);
+        }
+        return this._source;
+    }
+
+    _destroySource() {
+        if (this._source) {
+            this._source.disconnect(this._sourceDestroyId);
+            this._source.destroy();
+        }
+        this._source = null;
+        this._sourceDestroyId = 0;
     }
 
     _recreate() {
@@ -594,8 +606,7 @@ export default class NamazVaktiExtension extends Extension {
         this._settings.disconnect(this._languageId);
         this._indicator?.destroy();
         this._indicator = null;
-        this._source?.destroy();
-        this._source = null;
+        this._destroySource();
         this._notified = null;
         this._settings = null;
     }

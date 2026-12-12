@@ -9,6 +9,7 @@ import Gio from 'gi://Gio';
 import Soup from 'gi://Soup?version=3.0';
 
 import {_} from './i18n.js';
+import {DEFAULT_CITIES} from './defaultCities.js';
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async');
 Gio._promisify(Gio.File.prototype, 'load_contents_async');
@@ -82,29 +83,14 @@ export function needsRefresh(days, todayKey) {
     return Object.keys(days).filter(k => k >= todayKey).length < MIN_DAYS_AHEAD;
 }
 
-function readJson(extensionPath, name) {
-    const [, bytes] = GLib.file_get_contents(GLib.build_filenamev([extensionPath, name]));
-    return JSON.parse(new TextDecoder().decode(bytes));
-}
-
-/** Varsayılan şehir listesi (cities.json) — favoriler hiç düzenlenmemişse kullanılır. */
-export function loadDefaultCities(extensionPath) {
-    return readJson(extensionPath, 'cities.json');
-}
-
-/** Ülkeler ve saat dilimleri (countries.json). */
-export function loadCountries(extensionPath) {
-    return readJson(extensionPath, 'countries.json');
-}
-
 /** Ayarlardaki favori şehirler; boş ya da bozuksa varsayılan liste. */
-export function loadFavorites(settings, extensionPath) {
+export function loadFavorites(settings) {
     try {
         const list = JSON.parse(settings.get_string('favorites') || '[]');
         if (Array.isArray(list) && list.length > 0)
             return list;
     } catch {}
-    return loadDefaultCities(extensionPath);
+    return DEFAULT_CITIES.map(c => ({...c}));
 }
 
 // Türkçe büyük/küçük harf kuralları yalnızca Türkçe adlara uygulanır

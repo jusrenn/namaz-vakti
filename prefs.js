@@ -8,9 +8,15 @@ import GLib from 'gi://GLib';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {PrayerTimesProvider, loadCountries, loadFavorites, prettyName} from './prayerTimes.js';
+import {PrayerTimesProvider, loadFavorites, prettyName} from './prayerTimes.js';
 import {_, IS_TURKISH, LANG, cityNote, setLanguage} from './i18n.js';
 import {makeSearchable} from './searchableCombo.js';
+
+// Ülkeler ve saat dilimleri (countries.json). Yalnızca ayarlar penceresinde okunur.
+function loadCountries(extensionPath) {
+    const [, bytes] = GLib.file_get_contents(GLib.build_filenamev([extensionPath, 'countries.json']));
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
 
 function countryLabel(c) {
     return IS_TURKISH ? prettyName(c.name, c.id) : (c.en ?? prettyName(c.name, c.id));
@@ -113,7 +119,7 @@ export default class NamazVaktiPreferences extends ExtensionPreferences {
 
         const countryById = new Map(loadCountries(this.path).map(c => [c.id, c]));
         let favRows = [];
-        const getFavorites = () => loadFavorites(settings, this.path);
+        const getFavorites = () => loadFavorites(settings);
         const saveFavorites = list => settings.set_string('favorites', JSON.stringify(list));
 
         const renderFavorites = () => {

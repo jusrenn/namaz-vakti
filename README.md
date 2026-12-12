@@ -100,7 +100,7 @@ namaz-vakti@jusrenn/
 ├── prayerTimes.js     # Diyanet'ten alma, ayrıştırma, önbellek, il/ilçe servisi
 ├── prefs.js           # Ayarlar penceresi
 ├── i18n.js            # Türkçe / İngilizce metinler ve tarih biçimleri
-├── cities.json        # Varsayılan favori şehirler
+├── defaultCities.js   # Varsayılan favori şehirler
 ├── countries.json     # Diyanet ülke listesi ve saat dilimleri
 ├── stylesheet.css
 ├── icons/             # Tek renkli (symbolic) vakit simgeleri

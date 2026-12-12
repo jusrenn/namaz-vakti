@@ -4,12 +4,12 @@
     <key name="city-id" type="s">
       <default>'12929'</default>
       <summary>Şehir</summary>
-      <description>Diyanet şehir kimliği (cities.json içindeki id)</description>
+      <description>Diyanet şehir kimliği (defaultCities.js içindeki id)</description>
     </key>
     <key name="favorites" type="s">
       <default>''</default>
       <summary>Favori şehirler</summary>
-      <description>JSON dizi: [{id, name, country, state, tz, offset?, note?}]. Boşsa cities.json kullanılır.</description>
+      <description>JSON dizi: [{id, name, country, state, tz, offset?, note?}]. Boşsa defaultCities.js kullanılır.</description>
     </key>
     <key name="language" type="s">
       <choices>
