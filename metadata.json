@@ -1,0 +1,14 @@
+{
+  "uuid": "namaz-vakti@jusrenn",
+  "name": "Namaz Vakti",
+  "description": "Diyanet İşleri Başkanlığı verileriyle namaz vakitlerini üst barda gösterir. Yaklaşan vakit, kalan süre veya tüm vakitler; sessiz vakit bildirimleri. Vakitler ve şehir listesi namazvakitleri.diyanet.gov.tr adresinden alınır ve yaklaşık bir ay önbelleğe kaydedilir.\n\nShows Islamic prayer times from Diyanet (Presidency of Religious Affairs of Türkiye) in the top bar: next prayer, time left or all times, with silent notifications. Prayer times and the city list are downloaded from namazvakitleri.diyanet.gov.tr and cached for about a month. Turkish and English.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.namaz-vakti",
+  "url": "https://github.com/jusrenn/namaz-vakti",
+  "version": 3
+}

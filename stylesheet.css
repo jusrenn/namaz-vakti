@@ -1,0 +1,49 @@
+.nv-panel {
+    spacing: 6px;
+}
+
+.nv-panel-item {
+    spacing: 2px;
+}
+
+.nv-panel-all {
+    spacing: 10px;
+}
+
+.nv-panel-all .system-status-icon {
+    padding: 0;
+}
+
+.nv-panel-label,
+.nv-time,
+.nv-row-remaining {
+    font-feature-settings: "tnum";
+}
+
+.nv-next {
+    font-weight: bold;
+}
+
+.nv-header {
+    spacing: 2px;
+    min-width: 260px;
+}
+
+.nv-header-city {
+    font-weight: bold;
+    font-size: 1.15em;
+}
+
+.nv-header-date {
+    font-size: 0.9em;
+}
+
+.nv-header-note {
+    font-size: 0.85em;
+    max-width: 280px;
+}
+
+.nv-row-remaining {
+    font-size: 0.9em;
+    padding-right: 10px;
+}

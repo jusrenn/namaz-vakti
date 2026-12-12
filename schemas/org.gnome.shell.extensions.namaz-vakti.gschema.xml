@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.namaz-vakti" path="/org/gnome/shell/extensions/namaz-vakti/">
+    <key name="city-id" type="s">
+      <default>'12929'</default>
+      <summary>Şehir</summary>
+      <description>Diyanet şehir kimliği (cities.json içindeki id)</description>
+    </key>
+    <key name="favorites" type="s">
+      <default>''</default>
+      <summary>Favori şehirler</summary>
+      <description>JSON dizi: [{id, name, country, state, tz, offset?, note?}]. Boşsa cities.json kullanılır.</description>
+    </key>
+    <key name="language" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="tr"/>
+        <choice value="en"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Dil</summary>
+      <description>auto: sistem dili Türkçe ise Türkçe, değilse İngilizce</description>
+    </key>
+    <key name="panel-mode" type="s">
+      <choices>
+        <choice value="next-remaining"/>
+        <choice value="next-time"/>
+        <choice value="remaining"/>
+        <choice value="all"/>
+        <choice value="icon"/>
+      </choices>
+      <default>'next-remaining'</default>
+      <summary>Üst bar görünümü</summary>
+    </key>
+    <key name="panel-show-icon" type="b">
+      <default>true</default>
+      <summary>Üst barda vakit simgesini göster</summary>
+    </key>
+    <key name="compact-countdown" type="b">
+      <default>false</default>
+      <summary>Kalan süreyi kısa biçimde göster (1:23)</summary>
+    </key>
+    <key name="panel-position" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Üst bardaki konum</summary>
+    </key>
+    <key name="notify-enabled" type="b">
+      <default>true</default>
+      <summary>Vakit girince bildirim göster</summary>
+    </key>
+    <key name="notify-sunrise" type="b">
+      <default>false</default>
+      <summary>Güneş vakti için de bildirim göster</summary>
+    </key>
+    <key name="notify-before" type="i">
+      <range min="0" max="60"/>
+      <default>0</default>
+      <summary>Vakitten kaç dakika önce hatırlatılsın (0 = kapalı)</summary>
+    </key>
+  </schema>
+</schemalist>
