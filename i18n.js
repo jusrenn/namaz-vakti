@@ -120,7 +120,7 @@ export function _(text, ...args) {
     return args.length ? t.replace(/\{(\d+)\}/g, (m, i) => (i < args.length ? String(args[i]) : m)) : t;
 }
 
-/** Şehre ait açıklama (ör. Kuusamo'nun yaklaşık vakit notu), seçili dilde. */
+/** Şehre ait açıklama (ör. yaklaşık vakit notu), seçili dilde. */
 export function cityNote(city) {
     return (IS_TURKISH ? city.note : city.noteEn ?? city.note) ?? '';
 }

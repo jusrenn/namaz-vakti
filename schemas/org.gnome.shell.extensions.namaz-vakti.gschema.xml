@@ -2,7 +2,7 @@
 <schemalist>
   <schema id="org.gnome.shell.extensions.namaz-vakti" path="/org/gnome/shell/extensions/namaz-vakti/">
     <key name="city-id" type="s">
-      <default>'12929'</default>
+      <default>'9206'</default>
       <summary>Şehir</summary>
       <description>Diyanet şehir kimliği (defaultCities.js içindeki id)</description>
     </key>

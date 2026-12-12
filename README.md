@@ -89,7 +89,7 @@ Kalan süre ve sıradaki vakit internetten değil, önbellekteki vakitlerden dak
 
 ## Notlar
 
-- **Kuusamo**: Diyanet'in listesinde yok. Varsayılan listedeki Kuusamo, en yakın şehir olan Posio'nun vakitlerinin 4 dakika erkene alınmış hâlidir. Menüde ve ayarlarda bu belirtilir.
+- **Varsayılan şehirler**: İlk kurulumda listede Ankara ve İstanbul bulunur. Başka şehirleri ayarlardan ekleyebilirsiniz.
 - **Gizlilik**: Uzantı yalnızca Diyanet'in sitesine bağlanır. Konum kullanılmaz, başka bir yere veri gönderilmez.
 
 ## Dosya yapısı
@@ -190,7 +190,7 @@ The time left and the next prayer are calculated every minute from the cached ti
 
 ## Notes
 
-- **Kuusamo**: Not in Diyanet's list. The default Kuusamo entry uses the times of the nearest city, Posio, 4 minutes earlier. The menu and the settings say so.
+- **Default cities**: A fresh install lists Ankara and İstanbul. You can add other cities in the settings.
 - **Privacy**: The extension only connects to Diyanet's website. It does not use your location or send data anywhere else.
 
 ## Troubleshooting
