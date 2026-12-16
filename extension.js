@@ -250,13 +250,12 @@ class NamazVaktiIndicator extends PanelMenu.Button {
             if (since < 0 || since >= NOTIFY_WINDOW)
                 continue;
 
-            const next = st.next;
             if (p.key === 'gunes') {
                 this._notifyOnce(`${dateKey(p.dt)}:${p.key}`, _('Güneş doğdu'),
                     _('{0} · {1} — sabah namazı vakti çıktı', city, p.time));
             } else {
                 this._notifyOnce(`${dateKey(p.dt)}:${p.key}`, _('{0} vakti girdi', p.name),
-                    _('{0} · {1} — sonraki: {2} {3}', city, p.time, next.name, next.time));
+                    `${city} · ${p.time}`);
             }
         }
 

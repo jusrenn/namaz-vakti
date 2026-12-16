@@ -50,7 +50,6 @@ const EN = {
     'Güneş doğdu': 'Sunrise',
     '{0} · {1} — sabah namazı vakti çıktı': '{0} · {1} — Fajr time has ended',
     '{0} vakti girdi': 'It is time for {0}',
-    '{0} · {1} — sonraki: {2} {3}': '{0} · {1} — next: {2} {3}',
     'Güneşin doğmasına {0} dk kaldı': '{0} min until sunrise',
     '{0} vaktine {1} dk kaldı': '{1} min until {0}',
 
